@@ -1,0 +1,168 @@
+[gd_scene format=3 uid="uid://bjo5l51lpgspq"]
+
+[ext_resource type="Script" uid="uid://13ibbiowvo46" path="res://scripts/game.gd" id="1_iywne"]
+[ext_resource type="Shader" uid="uid://ccmhfhmuvbnfh" path="res://scripts/background.gdshader" id="2_p57ef"]
+[ext_resource type="Texture2D" uid="uid://c867tl3m4bpes" path="res://assets/plain.png" id="3_u5sy4"]
+[ext_resource type="Shader" uid="uid://cnssy248sy2h0" path="res://scripts/grid.gdshader" id="4_gee14"]
+[ext_resource type="FontFile" uid="uid://dws4nf1qwea1x" path="res://assets/RoyaltyCriminals.ttf" id="4_p57ef"]
+[ext_resource type="PackedScene" uid="uid://jlmgnq2nacyn" path="res://scenes/spawner.tscn" id="5_iywne"]
+[ext_resource type="FontFile" uid="uid://car5pjpg8x8np" path="res://assets/AscendantSerif-PersonalUse-Regular.otf" id="7_u5sy4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fc0e3"]
+shader = ExtResource("2_p57ef")
+
+[sub_resource type="LabelSettings" id="LabelSettings_fc0e3"]
+font = ExtResource("4_p57ef")
+font_size = 55
+shadow_size = 5
+shadow_color = Color(0.7607843, 0.21960784, 0.3019608, 0.6431373)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7jktm"]
+shader = ExtResource("4_gee14")
+
+[sub_resource type="LabelSettings" id="LabelSettings_feb5d"]
+font = ExtResource("7_u5sy4")
+font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_iywne"]
+font = ExtResource("4_p57ef")
+font_size = 50
+shadow_size = 5
+shadow_color = Color(0.6862745, 0.41568628, 0.7647059, 0.627451)
+shadow_offset = Vector2(3, 3)
+
+[sub_resource type="LabelSettings" id="LabelSettings_p57ef"]
+font = ExtResource("4_p57ef")
+font_size = 30
+shadow_size = 5
+shadow_color = Color(0.8862745, 0.3137255, 0.8117647, 0.43137255)
+shadow_offset = Vector2(3, 3)
+
+[node name="game" type="Node2D" unique_id=1536715078]
+script = ExtResource("1_iywne")
+
+[node name="background" type="Sprite2D" parent="." unique_id=1708027120]
+material = SubResource("ShaderMaterial_fc0e3")
+position = Vector2(576.75, 324.24997)
+scale = Vector2(6.5, 3.6581917)
+texture = ExtResource("3_u5sy4")
+
+[node name="title" type="Label" parent="." unique_id=1502240504]
+offset_left = 12.0
+offset_top = 50.0
+offset_right = 299.0
+offset_bottom = 295.0
+text = "Lucky Diamonds"
+label_settings = SubResource("LabelSettings_fc0e3")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="gridOutline" type="Sprite2D" parent="." unique_id=1365003593]
+modulate = Color(0.24658787, 0.2465879, 0.24658787, 1)
+position = Vector2(593.00006, 328)
+scale = Vector2(3.217514, 3.183616)
+texture = ExtResource("3_u5sy4")
+
+[node name="grid" type="Sprite2D" parent="." unique_id=1489124978]
+material = SubResource("ShaderMaterial_7jktm")
+position = Vector2(593, 328.00003)
+scale = Vector2(3, 3)
+texture = ExtResource("3_u5sy4")
+region_rect = Rect2(400, 400, 175, 175)
+
+[node name="spawner" parent="grid" unique_id=744158341 instance=ExtResource("5_iywne")]
+position = Vector2(-77.333336, -77.33334)
+spawner = true
+
+[node name="gridMarker1" type="Marker2D" parent="grid" unique_id=1972910377]
+unique_name_in_owner = true
+position = Vector2(-88.49999, -88.499985)
+
+[node name="gridMarker2" type="Marker2D" parent="grid" unique_id=565312747]
+unique_name_in_owner = true
+position = Vector2(88.500015, 88.5)
+
+[node name="items" type="Node2D" parent="grid" unique_id=985646838]
+unique_name_in_owner = true
+
+[node name="instructions" type="Node2D" parent="." unique_id=655290187]
+position = Vector2(70, 155)
+
+[node name="Label" type="Label" parent="instructions" unique_id=820750304]
+offset_left = -53.0
+offset_top = 198.0
+offset_right = 228.0
+offset_bottom = 474.0
+text = "Test your luck
+
+Collect two diamonds"
+label_settings = SubResource("LabelSettings_feb5d")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="collection" type="Node2D" parent="." unique_id=943555197]
+unique_name_in_owner = true
+position = Vector2(1, 1)
+
+[node name="collMarker1" type="Marker2D" parent="collection" unique_id=477228609]
+unique_name_in_owner = true
+position = Vector2(911, 92)
+
+[node name="collMarker2" type="Marker2D" parent="collection" unique_id=746598160]
+unique_name_in_owner = true
+position = Vector2(1114, 584)
+
+[node name="diamonds" type="Node2D" parent="collection" unique_id=243034144]
+unique_name_in_owner = true
+
+[node name="win" type="Node2D" parent="." unique_id=168719783]
+unique_name_in_owner = true
+visible = false
+
+[node name="Label" type="Label" parent="win" unique_id=895628373]
+offset_left = 880.0
+offset_top = 249.0
+offset_right = 1150.0
+offset_bottom = 338.0
+text = "VICTORY!!"
+label_settings = SubResource("LabelSettings_iywne")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="replay" type="Node2D" parent="win" unique_id=588444529]
+position = Vector2(56, 268)
+
+[node name="Sprite2D" type="Sprite2D" parent="win/replay" unique_id=1020626878]
+modulate = Color(0.32205307, 0.6905997, 0.90326536, 1)
+position = Vector2(91.000015, 59.999992)
+scale = Vector2(1.2542373, 0.43502825)
+texture = ExtResource("3_u5sy4")
+
+[node name="Label" type="Label" parent="win/replay" unique_id=303295624]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = 21.0
+offset_right = 202.0
+offset_bottom = 98.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "REPLAY"
+label_settings = SubResource("LabelSettings_p57ef")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="replay" type="Button" parent="win/replay" unique_id=957137968]
+offset_left = -17.0
+offset_top = 24.0
+offset_right = 199.0
+offset_bottom = 96.0
+theme_type_variation = &"FlatButton"
+
+[connection signal="pressed" from="win/replay/replay" to="." method="_on_replay_pressed"]

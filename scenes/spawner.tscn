@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://jlmgnq2nacyn"]
+
+[ext_resource type="Script" uid="uid://bgyk112fcrf5u" path="res://scripts/item.gd" id="1_tx2ig"]
+[ext_resource type="Texture2D" uid="uid://c867tl3m4bpes" path="res://assets/plain.png" id="2_6bbd6"]
+[ext_resource type="Texture2D" uid="uid://c1aroh5cjmu4r" path="res://assets/spawner.png" id="3_6bbd6"]
+[ext_resource type="FontFile" uid="uid://car5pjpg8x8np" path="res://assets/AscendantSerif-PersonalUse-Regular.otf" id="4_cmhla"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ttk8k"]
+size = Vector2(66, 66)
+
+[sub_resource type="LabelSettings" id="LabelSettings_tx2ig"]
+font = ExtResource("4_cmhla")
+font_size = 40
+font_color = Color(0.9019608, 0.42352942, 0.62352943, 1)
+
+[node name="spawner" type="Node2D" unique_id=744158341 groups=["spawner"]]
+position = Vector2(11, 11)
+scale = Vector2(0.333, 0.333)
+script = ExtResource("1_tx2ig")
+
+[node name="hover" type="Sprite2D" parent="." unique_id=1978560726]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.20784314, 0.3254902, 0.34509805)
+position = Vector2(-3.8146973e-06, -3.8146973e-06)
+scale = Vector2(0.3732546, 0.3732546)
+texture = ExtResource("2_6bbd6")
+
+[node name="chosen" type="Sprite2D" parent="." unique_id=1117459463]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 0.20784314, 0.3254902, 0.6901961)
+position = Vector2(-3.8146973e-06, -3.8146973e-06)
+scale = Vector2(0.3732546, 0.3732546)
+texture = ExtResource("2_6bbd6")
+
+[node name="spawner" type="Sprite2D" parent="." unique_id=1352411024]
+position = Vector2(1.9073486e-06, 1.9073486e-06)
+scale = Vector2(0.25807056, 0.25807056)
+texture = ExtResource("3_6bbd6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1518420882 groups=["spawner"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=26907334 groups=["spawner"]]
+shape = SubResource("RectangleShape2D_ttk8k")
+
+[node name="spawns_left" type="Label" parent="." unique_id=1272780303]
+unique_name_in_owner = true
+offset_left = -33.03303
+offset_top = -33.03303
+offset_right = 33.03303
+offset_bottom = 33.03303
+text = "0"
+label_settings = SubResource("LabelSettings_tx2ig")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
+[connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]
